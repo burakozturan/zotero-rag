@@ -103,6 +103,19 @@ Results (`python -m evals.run_eval`):
 
 **Next iteration:** drop the choice between vector and hybrid (the difference is small enough that either is defensible), and invest the latency budget in a cross-encoder reranker. Compare reranker-on-top-of-vector vs reranker-on-top-of-hybrid against the same 25-question gold set.
 
+### LangChain vs LlamaIndex
+
+Built a parallel retrieval pipeline using LlamaIndex over the same chunked corpus and embeddings (`text-embedding-3-small`, persistent Chroma) and ran both against the 25-question eval (`python -m compare_llamaindex`):
+
+| Pipeline   | hit@5 | MRR   | p50 latency | p95 latency |
+|------------|-------|-------|-------------|-------------|
+| LangChain  | 0.88  | 0.808 | 0.27s       | 0.59s       |
+| LlamaIndex | 0.88  | 0.745 | 0.17s       | 0.66s       |
+
+Both pipelines retrieved the right papers equally often (hit@5 tied at 0.88). LangChain ranked them better when both found a hit (MRR 0.81 vs 0.75); LlamaIndex was faster at the median but more variable at the tail.
+
+Kept LangChain for the main pipeline because the modular retriever interface made it straightforward to swap in BM25 and the RRF hybrid retriever for the eval. LlamaIndex's higher-level query engines abstract retrieval mechanics in ways that would slow down direct experimentation with different retrievers. Would revisit LlamaIndex for use cases that benefit from its built-in agent and query-engine abstractions.
+
 ## Diagnostic finding
 
 After running 5 representative queries across the three pillars (see `EXAMPLES.md`), a consistent failure mode emerged: **the system handles argumentative and claim-based queries well, but underperforms on methods-specific queries.**
