@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/pdfs/
+data/chroma/
+data/chunks.jsonl
+data/extractions.jsonl
+data/kg.pkl
+data/meta.json
+evals/results.jsonl
+.ipynb_checkpoints/
+
+# Catch-all for data directory (in case new files appear later)
+data/

@@ -1,0 +1,44 @@
+# Core
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+
+# Zotero
+pyzotero>=1.5.18
+
+# PDF parsing
+pypdf>=4.0.0
+pdfplumber>=0.10.0  # fallback for tricky PDFs
+
+# Chunking and embeddings
+tiktoken>=0.5.0
+openai>=1.30.0
+
+# Vector store
+chromadb>=0.4.22
+
+# Retrieval
+rank-bm25>=0.2.2
+
+# Knowledge graph
+networkx>=3.2
+pyvis>=0.3.2  # quick visualization
+
+# LangChain
+langchain>=0.2.0
+langchain-openai>=0.1.0
+langchain-community>=0.2.0
+langgraph>=0.0.50  # for the agentic layer later
+
+# API
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# Eval
+pandas>=2.2.0
+scikit-learn>=1.4.0
+ragas>=0.1.10  # optional, but standard for RAG eval
+
+# Dev
+pytest>=8.0.0
+ipykernel>=6.29.0
+jupyter>=1.0.0
